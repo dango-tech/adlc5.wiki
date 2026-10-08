@@ -43,6 +43,49 @@ cp config.example.yaml config.yaml
 
 Then ask your agent to run `@adlc5 for my-feature`. See the [installation guide](https://github.com/dango-tech/adlc5/blob/main/shared/docs/INSTALL.md) for other hosts and update steps.
 
+## Existing repositories: brownfield initialization and JSON indexing
+
+ADLC5 starts from your existing codebase. Run `init-workspace.sh --project .` once
+before the first feature. It preserves existing constitution files, creates
+missing drafts under `.agents/` and an ADR area under `docs/adr/`, and builds
+generated repository intelligence in the gitignored `.agent-cache/` directory.
+Review the architecture, boundaries, and commands in `.agents/`, then run:
+
+```bash
+/path/to/adlc5/scripts/adlc5 repo-spec validate --workspace .
+/path/to/adlc5/scripts/adlc5 repo-index check --workspace .
+```
+
+The codebase is **indexed into JSON**, not copied wholesale into JSON. Six files
+capture local structural context:
+
+| Artifact in `.agent-cache/` | Contents |
+|---|---|
+| `manifest.json` | Snapshot fingerprint and generated artifact list |
+| `repo-index.json` | Repository summary, languages, and modules |
+| `module-map.json` | Source and test files grouped by module |
+| `symbols.json` | Supported declarations with file paths and line numbers |
+| `dependency-graph.json` | Extracted import edges |
+| `test-map.json` | Test locations and heuristic source/test matches |
+
+The scan covers eligible source files and workspace manifests across the
+repository. Generated/dependency folders, symlinks, and recognized secret files
+are excluded. Symbol/import extraction varies by language; the index does not
+store source bodies or provide a complete semantic model. Agents load relevant
+records, then inspect source where needed.
+
+Feature initialization refreshes the index. After other changes, run
+`adlc5 repo-index refresh --workspace .` if the check reports stale intelligence.
+Commit reviewed constitution files and ADRs; keep `.agent-cache/` ignored.
+
+For team-shared knowledge, initialize with `--with-project-wiki`, then run
+`/path/to/adlc5/scripts/wiki/ingest-repo.sh --workspace .`. Ingest produces draft
+entity stubs and a source manifest; humans review evidence before promotion to
+`wiki/entities/`. Feature initialization also bootstraps this optional wiki when
+the brownfield repository profile warrants it. See
+[repository context](https://github.com/dango-tech/adlc5/blob/main/core/guides/repository-context.md)
+and the [project wiki guide](https://github.com/dango-tech/adlc5/blob/main/shared/docs/project-wiki.md).
+
 ## What `pr-ready` means
 
 `pr-ready` means the selected profile's required checks and review evidence passed for the current inputs. It is a readiness signal for human review—not a claim that code has been deployed, is publicly available, or is free of defects. Local state is procedural evidence and is not a security boundary against someone who can arbitrarily modify the worktree.
