@@ -43,6 +43,17 @@ cp config.example.yaml config.yaml
 
 Then ask your agent to run `@adlc5 for my-feature`. See the [installation guide](https://github.com/dango-tech/adlc5/blob/main/shared/docs/INSTALL.md) for other hosts and update steps.
 
+### Claude Code plugin (local package)
+
+On Claude Code you can also run ADLC5 as a self-contained local plugin: the skills, kernel, MCP server, and hooks ship in one archive, and no separate ADLC5 clone is needed at runtime.
+
+```bash
+python3 scripts/package-plugin.py --out /tmp/adlc5-dist
+claude --plugin-dir /tmp/adlc5-dist/adlc5-plugin-5.0.0.zip   # session-local; changes no global config
+```
+
+Inside the session, skills appear as `adlc5:<name>`. Invoke the `adlc5-setup` skill once in your application repository; it checks prerequisites, shows the tracked files it would add, and creates only what is missing. Feature state stays in your repository's `.adlc5/`, never in the plugin. It can coexist with a classic install (duplicates are reported, not deleted). This is a local, private package, not a public directory listing. See the [plugin guide](https://github.com/dango-tech/adlc5/blob/main/shared/docs/INSTALL.md#claude-code-plugin-local-package).
+
 ## Existing repositories: brownfield initialization and JSON indexing
 
 ADLC5 starts from your existing codebase. Run `init-workspace.sh --project .` once
@@ -92,7 +103,7 @@ and the [project wiki guide](https://github.com/dango-tech/adlc5/blob/main/share
 
 ## Current validation and limits
 
-The repository tests workflow contracts on Ubuntu and macOS and includes disposable installation and distribution checks. Host validation is not uniform: the README describes which adapters have packaged tests. The evaluation fixtures are designed to report missing observations honestly; they are not comparative coding-quality results. Live delivery and resume behavior still need qualification for each host before broader claims.
+The repository tests workflow contracts on Ubuntu and macOS and includes disposable installation and distribution checks. Host validation is not uniform: the README describes which adapters have packaged tests. The evaluation fixtures are designed to report missing observations honestly; they are not comparative coding-quality results. The Claude Code plugin package has archive, MCP stdio, bootstrap, and hook tests plus a recorded live local session (setup, gate check, engagement warning, resume); a full human-approved lifecycle on it and live Codex qualification are still pending. Live delivery and resume behavior still need qualification for each host before broader claims.
 
 ## Join the project
 
