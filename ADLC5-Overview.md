@@ -43,16 +43,16 @@ cp config.example.yaml config.yaml
 
 Then ask your agent to run `@adlc5 for my-feature`. See the [installation guide](https://github.com/dango-tech/adlc5/blob/main/shared/docs/INSTALL.md) for other hosts and update steps.
 
-### Claude Code plugin (local package)
+### Native plugins: Codex, Claude Code, and Cursor
 
-On Claude Code you can also run ADLC5 as a self-contained local plugin: the skills, kernel, MCP server, and hooks ship in one archive, and no separate ADLC5 clone is needed at runtime.
+The repository builds self-contained packages for Codex, Claude Code, and Cursor from shared skills and runtime sources. Build and registration instructions for all three hosts, including public marketplace submission steps, are in the [agent plugin guide](https://github.com/dango-tech/adlc5/blob/main/docs/agent-plugins.md).
 
 ```bash
+python3 scripts/package-plugin.py --check
 python3 scripts/package-plugin.py --out /tmp/adlc5-dist
-claude --plugin-dir /tmp/adlc5-dist/adlc5-plugin-5.0.0.zip   # session-local; changes no global config
 ```
 
-Inside the session, skills appear as `adlc5:<name>`. Invoke the `adlc5-setup` skill once in your application repository; it checks prerequisites, shows the tracked files it would add, and creates only what is missing. Feature state stays in your repository's `.adlc5/`, never in the plugin. It can coexist with a classic install (duplicates are reported, not deleted). This is a local, private package, not a public directory listing. See the [plugin guide](https://github.com/dango-tech/adlc5/blob/main/shared/docs/INSTALL.md#claude-code-plugin-local-package).
+The output includes one package per host plus local marketplace roots for Codex and Claude Code. Install a plugin for your host, then invoke `adlc5-setup` in your application repository. Feature state stays in the consumer repository's `.adlc5/`, never in the plugin. Package builds are separate from public marketplace listings, which require host-specific submission and review.
 
 ## Existing repositories: brownfield initialization and JSON indexing
 
