@@ -45,7 +45,7 @@ Then ask your agent to run `@adlc5 for my-feature`. See the [installation guide]
 
 ### Native plugins: Codex, Claude Code, and Cursor
 
-The repository builds self-contained packages for Codex, Claude Code, and Cursor from shared skills and runtime sources. Build and registration instructions for all three hosts, including public marketplace submission steps, are in the [agent plugin guide](https://github.com/dango-tech/adlc5/blob/main/docs/agent-plugins.md).
+The repository builds self-contained packages for Codex, Claude Code, Cursor, and Hermes Agent from shared skills and runtime sources. Build and registration instructions for all four hosts, including public marketplace submission steps, are in the [agent plugin guide](https://github.com/dango-tech/adlc5/blob/main/docs/agent-plugins.md).
 
 ```bash
 python3 scripts/package-plugin.py --check
@@ -101,9 +101,49 @@ and the [project wiki guide](https://github.com/dango-tech/adlc5/blob/main/share
 
 `pr-ready` means the selected profile's required checks and review evidence passed for the current inputs. It is a readiness signal for human review—not a claim that code has been deployed, is publicly available, or is free of defects. Local state is procedural evidence and is not a security boundary against someone who can arbitrarily modify the worktree.
 
-## Current validation and limits
+## Requirements readiness
 
-The repository tests workflow contracts on Ubuntu and macOS and includes disposable installation and distribution checks. Host validation is not uniform: the README describes which adapters have packaged tests. The evaluation fixtures are designed to report missing observations honestly; they are not comparative coding-quality results. The Claude Code plugin package has archive, MCP stdio, bootstrap, and hook tests plus a recorded live local session (setup, gate check, engagement warning, resume); a full human-approved lifecycle on it and live Codex qualification are still pending. Live delivery and resume behavior still need qualification for each host before broader claims.
+Requirements review is bound to current intent sources and captures consequential
+questions, acceptance, traceability and applicable operational obligations.
+Changed or missing sources invalidate earlier review; implementation conformance
+requires actual reviewer sessions. Product clarification is separate from command
+permission. See the [readiness contract](https://github.com/dango-tech/adlc5/blob/main/docs/requirements-readiness.md).
+
+## Pulse, shared storage and local overrides
+
+Generate the central offline board with `./scripts/adlc5 pulse board --all-projects --open`.
+All board commands use `~/.adlc5/pulse/board.html`. Projects, individual project
+worktrees, workflows, paginated Activity and read-only Settings have separate
+views. Worktree rows show every observed Claude Code, Codex, Cursor and Hermes
+Agent; observations are not a live presence indicator.
+
+Machine configuration, project defaults, staged packages and content-addressed
+source runtimes share `~/.adlc5/`. Explicit worktree `.adlc5/overrides.yaml` values
+supersede defaults, except enforced policy. Settings shows effective values and
+provenance without secret values. Consumer requirements and evidence remain local;
+native agent managers retain their caches. Legacy material is preserved.
+See [configuration](https://adlc5.dev/configuration/) and
+[Pulse](https://adlc5.dev/pulse/).
+
+## Downloads and compatibility
+
+[Download the four host packages](https://adlc5.dev/downloads/) as ZIP or tar.gz,
+with SHA256SUMS and exact source provenance. Extract to an empty directory and run
+`python3 install.py --dry-run`, then `python3 install.py`; on Windows use
+`py -3 install.py`. Read the OS prerequisites and host-specific completion steps
+on the download page. Candidate releases remain labeled prerelease.
+
+Package publication requires archive/installer contract tests on Ubuntu, macOS and
+Windows. These checks do not certify native signed-in delivery on every host/OS
+combination. [Bounded live qualification](https://github.com/dango-tech/adlc5/blob/main/docs/live-host-qualification.md)
+records Codex, Claude Code and Cursor baseline/changed-intent fixture cases and
+Hermes attended baseline only, including retries and limitations. The planned
+144-run comparative campaign remains unexecuted; no comparative coding-quality
+or monetary savings claim follows from contract tests.
+
+CI selects suites from the entire PR diff; unknown/shared changes use full
+validation. Main, manual and weekly runs retain full checks. See
+[CI selection](https://github.com/dango-tech/adlc5/blob/main/docs/ci-selection.md).
 
 ## Join the project
 
