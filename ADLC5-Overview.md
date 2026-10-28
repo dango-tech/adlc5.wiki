@@ -101,6 +101,8 @@ and the [project wiki guide](https://github.com/dango-tech/adlc5/blob/main/share
 
 `pr-ready` means the selected profile's required checks and review evidence passed for the current inputs. It is a readiness signal for human review—not a claim that code has been deployed, is publicly available, or is free of defects. Local state is procedural evidence and is not a security boundary against someone who can arbitrarily modify the worktree.
 
+The high-risk profile also needs at least one acceptance criterion backed by a file (`evidence.type: file`). `anchors lock` refuses to lock without one, so the gap is caught during Tasks rather than at `pr-ready`.
+
 ## Requirements readiness
 
 Requirements review is bound to current intent sources and captures consequential
